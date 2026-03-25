@@ -95,7 +95,7 @@ export class ProductPageComponent implements OnInit,OnDestroy {
     this.store.dispatch(new setLoadingIndicator({loading: true}));
     window.history.back();
 
-    setTimeout(() => {
+    setTimeout(() => { // Для плавной прорисовки картинок товаров
       this.store.dispatch(new setLoadingIndicator({loading: false}));
     }, 1500);
 

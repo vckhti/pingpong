@@ -113,7 +113,7 @@ export class CartPageComponent implements OnInit, OnDestroy, AfterViewInit {
           setTimeout(() => {
             this.isLoading = false;
             this.cdr.detectChanges();
-          }, 1500); // Для прорисовки картинок товаров
+          }, 1500); // Для плавной прорисовки картинок товаров
         })
     );
   }
@@ -211,11 +211,13 @@ export class CartPageComponent implements OnInit, OnDestroy, AfterViewInit {
 
   public onPressGoBack(): void {
     this.store.dispatch(new setLoadingIndicator({loading: true}));
-    setTimeout(() => {
+    window.history.back();
+
+    setTimeout(() => { // Для плавной прорисовки картинок товаров
       this.store.dispatch(new setLoadingIndicator({loading: false}));
       this.cdr.detectChanges();
     }, 1500);
-    window.history.back()
+
   }
 
   public onCheckout(): void {
