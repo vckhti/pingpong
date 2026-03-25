@@ -1,0 +1,12 @@
+th {
+  font-size: 13px;
+}
+
+@media only screen and (max-width: 499px) {
+  th {
+    font-size: 13px;
+  }
+  td {
+    font-size: 11px;
+  }
+}

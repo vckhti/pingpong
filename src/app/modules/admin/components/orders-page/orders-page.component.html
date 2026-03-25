@@ -1,0 +1,128 @@
+<div [ngClass]="{
+      'd-none': isLoading,
+      'd-block': !isLoading
+      }" class="wrapper">
+<div class="card" *ngIf="allOrdersProduct.length; else noOrders">
+  <div class="card-body">
+    <div class="table-responsive">
+      <p-table [value]="allOrdersProduct"
+               [paginator]="true"
+               #table
+               sortField="updated_at" [sortOrder]="-1"
+               [rows]="13"
+               [showCurrentPageReport]="true"
+               [rowsPerPageOptions]="[7, 10, 13, 20]"
+               currentPageReportTemplate="Всего записей: {totalRecords}"
+               [tableStyle]="{ }">
+        <ng-template pTemplate="header">
+        <tr>
+          <th pSortableColumn="slug">Наименование товара<p-sortIcon field="slug"></p-sortIcon></th>
+          <th pSortableColumn="price">Цена<p-sortIcon field="price"></p-sortIcon></th>
+          <th pSortableColumn="note">Контактная информация<p-sortIcon field="note"></p-sortIcon></th>
+          <th pSortableColumn="client">Клиент</th>
+          <th pSortableColumn="complete">Статус<p-sortIcon field="complete"></p-sortIcon></th>
+          <th pSortableColumn="created_at">Дата<p-sortIcon field="created_at"></p-sortIcon></th>
+          <th pSortableColumn="product_qty">Кол-во</th>
+          <th pSortableColumn="sum">Сумма</th>
+          <th><i class="fas fa-pencil-alt"></i> </th>
+        </tr>
+          <tr>
+            <ng-container>
+              <th>
+                <input type="text" focus
+                       class="table-filter"
+                       (input)="table.filter($any($event).target.value, 'title' ,'contains')">
+              </th>
+            </ng-container>
+            <ng-container>
+              <th>
+                <input type="text"
+                       class="table-filter"
+                       (input)="table.filter($any($event).target.value, 'price' ,'contains')">
+              </th>
+            </ng-container>
+            <ng-container>
+              <th>
+                <input type="text"
+                       class="table-filter"
+                       (input)="table.filter($any($event).target.value, 'note' ,'contains')">
+              </th>
+            </ng-container>
+            <ng-container>
+              <th>
+              </th>
+            </ng-container>
+            <ng-container>
+              <th>
+                <select
+                  class="table-filter"
+                  (change)="table.filter($any($event).target.value, 'complete' , 'contains')">
+                  <option selected value="">Все</option>
+                  <option value="1">Завершен</option>
+                  <option value="0">Новый</option>
+                </select>
+              </th>
+            </ng-container>
+            <ng-container>
+              <th>
+                <input type="text"
+                       class="table-filter"
+                       (input)="table.filter($any($event).target.value, 'created_at' ,'contains')">
+              </th>
+            </ng-container>
+            <ng-container>
+              <th>
+                <input type="text"
+                       class="table-filter"
+                       (input)="table.filter($any($event).target.value, 'product_qty' ,'contains')">
+              </th>
+            </ng-container>
+            <ng-container>
+              <th>
+                <input type="text"
+                       class="table-filter"
+                       (input)="table.filter($any($event).target.value, 'sum' ,'contains')">
+              </th>
+            </ng-container>
+            <ng-container>
+              <th>
+              </th>
+            </ng-container>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-orderProduct>
+        <tr>
+          <td><a [routerLink]="['/product', orderProduct.product_id]">{{orderProduct.title}}</a></td>
+          <td>{{orderProduct.price}}</td>
+          <td>{{orderProduct.note}}</td>
+          <td>
+            {{orderProduct.user_id | username : this.model.getUsersDescription()}}
+          </td>
+          <td [ngClass]="{
+      'alert-success': orderProduct?.complete === 1,
+      'alert-danger': orderProduct?.complete === 0
+      }">
+            {{orderProduct.complete ? 'Завершен' : 'Новый'}}
+          </td>
+          <td>{{orderProduct.created_at | date:"dd.MM.yyyy"}}</td>
+          <td>{{orderProduct.product_qty}}</td>
+          <td>{{orderProduct.sum}}</td>
+          <td width="50">
+            <a [routerLink]="['/admin','product',orderProduct.product_id,'edit']" [queryParams]="{orderId: orderProduct.id}" class="btn btn-info btn-sm" >
+              <i class="fas fa-pencil-alt" title="Редактировать"></i>
+            </a>
+          </td>
+        </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+</div>
+
+<ng-template #noOrders>
+  <p class="text-center">Заказов не найдено......</p>
+</ng-template>
+</div>
+<div *ngIf="isLoading" class="d-flex justify-content-center">
+  <app-loading></app-loading>
+</div>
