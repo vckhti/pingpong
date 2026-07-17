@@ -1,6 +1,5 @@
 import { AppActions} from "./app-actions";
 import {ActionTypes} from "./app-actionTypes";
-import * as R from 'ramda';
 import {TtproductInterface} from "../../shared/types/ttproduct.interface";
 import {SharedState} from "../types/sharedState.interface";
 import * as fromRouter from "@ngrx/router-store";
@@ -23,19 +22,17 @@ export function rootReducers(state: SharedState = initialState, action: AppActio
 
     case ActionTypes.DECREMENT_PRODUCT_IN_BASKET:
       const index: number = state.basket.findIndex((item: TtproductInterface) => item.id === action.payload.product.id);
-      if (index !== -1) {
-        var result = R.remove(index,1, state.basket)
-
-      }
       return ({
         ...state,
-        basket: [...result]
+        basket: index !== -1
+          ? [...state.basket.slice(0, index), ...state.basket.slice(index + 1)]
+          : state.basket,
       })
 
     case ActionTypes.REMOVE_PRODUCT_FROM_BASKET:
       return ({
         ...state,
-        basket: state.basket.filter((item: TtproductInterface) => item.id != action.payload.product.id)
+        basket: state.basket.filter((item: TtproductInterface) => item.id !== action.payload.product.id)
       })
 
     case ActionTypes.CLEAN_BASKET:
